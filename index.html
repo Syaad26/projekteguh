@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Plasthetic — PLT-2026-0042</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #042c53;
+        --blue: #185fa5;
+        --mid: #378add;
+        --light: #85b7eb;
+        --pale: #e6f1fb;
+        --teal: #1d9e75;
+        --teal-light: #e1f5ee;
+        --purple: #534ab7;
+        --purple-light: #eeedfe;
+        --ink: #1a1a2e;
+        --muted: #6b7280;
+        --border: rgba(24, 95, 165, 0.12);
+        --bg: #f8fafd;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      /* ── HERO HEADER ── */
+      .hero {
+        background: var(--navy);
+        padding: 0;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .mosaic-bg {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        grid-template-columns: repeat(20, 1fr);
+        grid-template-rows: repeat(8, 1fr);
+        opacity: 0.08;
+        pointer-events: none;
+      }
+
+      .mosaic-bg span {
+        border-radius: 3px;
+        margin: 2px;
+        animation: fade-tile 4s ease-in-out infinite;
+      }
+
+      @keyframes fade-tile {
+        0%,
+        100% {
+          opacity: 0.4;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 1;
+        padding: 40px 24px 32px;
+        text-align: center;
+      }
+
+      .brand-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 12px;
+        margin-bottom: 20px;
+      }
+
+      .brand-mosaic {
+        display: grid;
+        grid-template-columns: repeat(3, 10px);
+        grid-template-rows: repeat(3, 10px);
+        gap: 2px;
+      }
+
+      .brand-mosaic span {
+        border-radius: 2px;
+      }
+
+      .brand-name {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #e6f1fb;
+        letter-spacing: 0.5px;
+      }
+
+      .scan-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        background: rgba(55, 138, 221, 0.2);
+        border: 1px solid rgba(133, 183, 235, 0.3);
+        border-radius: 20px;
+        padding: 6px 14px;
+        font-size: 11px;
+        color: var(--light);
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 16px;
+      }
+
+      .scan-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--teal);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.5;
+          transform: scale(0.7);
+        }
+      }
+
+      .product-title {
+        font-family: "Playfair Display", serif;
+        font-size: 26px;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.3;
+        margin-bottom: 8px;
+      }
+
+      .product-id {
+        font-size: 12px;
+        color: var(--light);
+        opacity: 0.7;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+      }
+
+      .hero-tags {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .hero-tag {
+        font-size: 11px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-weight: 500;
+      }
+
+      .tag-blue {
+        background: rgba(55, 138, 221, 0.25);
+        color: #b5d4f4;
+        border: 1px solid rgba(55, 138, 221, 0.3);
+      }
+      .tag-teal {
+        background: rgba(29, 158, 117, 0.2);
+        color: #9fe1cb;
+        border: 1px solid rgba(29, 158, 117, 0.3);
+      }
+      .tag-purple {
+        background: rgba(83, 74, 183, 0.25);
+        color: #cecbf6;
+        border: 1px solid rgba(83, 74, 183, 0.3);
+      }
+
+      /* ── WAVE DIVIDER ── */
+      .wave {
+        display: block;
+        background: var(--navy);
+        line-height: 0;
+      }
+      .wave svg {
+        display: block;
+      }
+
+      /* ── CONTENT ── */
+      .content {
+        padding: 0 20px 40px;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      /* ── IMPACT STRIP ── */
+      .impact-strip {
+        background: var(--navy);
+        margin: 0 -20px;
+        padding: 24px 20px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: linear-gradient(135deg, var(--navy) 0%, #0a3d70 100%);
+      }
+
+      .impact-item {
+        text-align: center;
+        padding: 8px;
+        position: relative;
+      }
+
+      .impact-item:not(:last-child)::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 20%;
+        bottom: 20%;
+        width: 1px;
+        background: rgba(133, 183, 235, 0.2);
+      }
+
+      .impact-num {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1;
+        margin-bottom: 4px;
+      }
+
+      .impact-unit {
+        font-size: 10px;
+        color: var(--light);
+        opacity: 0.8;
+        line-height: 1.4;
+        letter-spacing: 0.3px;
+      }
+
+      /* ── SECTION ── */
+      .section {
+        margin-top: 28px;
+      }
+
+      .section-label {
+        font-size: 10px;
+        font-weight: 500;
+        color: var(--blue);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .section-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+
+      /* ── ORIGIN CARDS ── */
+      .origin-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .origin-card {
+        background: #fff;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 14px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        animation: slide-up 0.5s ease both;
+      }
+
+      @keyframes slide-up {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .origin-card:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .origin-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .origin-card:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+
+      .origin-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .origin-info {
+        flex: 1;
+      }
+
+      .origin-name {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink);
+        margin-bottom: 3px;
+      }
+
+      .origin-loc {
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .origin-pct {
+        text-align: right;
+      }
+
+      .pct-num {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 600;
+        color: var(--navy);
+        line-height: 1;
+      }
+
+      .pct-label {
+        font-size: 10px;
+        color: var(--muted);
+      }
+
+      /* progress bar */
+      .progress-wrap {
+        margin-top: 6px;
+        height: 3px;
+        background: var(--pale);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      .progress-fill {
+        height: 100%;
+        border-radius: 2px;
+        animation: grow 1s ease 0.5s both;
+      }
+
+      @keyframes grow {
+        from {
+          width: 0 !important;
+        }
+      }
+
+      /* ── PROCESS TIMELINE ── */
+      .timeline {
+        position: relative;
+        padding-left: 24px;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 7px;
+        top: 8px;
+        bottom: 8px;
+        width: 1.5px;
+        background: var(--pale);
+      }
+
+      .tl-item {
+        position: relative;
+        margin-bottom: 16px;
+        animation: slide-up 0.4s ease both;
+      }
+
+      .tl-item:nth-child(1) {
+        animation-delay: 0.1s;
+      }
+      .tl-item:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .tl-item:nth-child(3) {
+        animation-delay: 0.3s;
+      }
+      .tl-item:nth-child(4) {
+        animation-delay: 0.4s;
+      }
+
+      .tl-dot {
+        position: absolute;
+        left: -24px;
+        top: 4px;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: var(--pale);
+        border: 2px solid var(--blue);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .tl-dot-inner {
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        background: var(--blue);
+      }
+
+      .tl-key {
+        font-size: 11px;
+        color: var(--muted);
+        margin-bottom: 2px;
+      }
+
+      .tl-val {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      /* ── MOSAIC PREVIEW ── */
+      .mosaic-preview {
+        display: grid;
+        grid-template-columns: repeat(8, 1fr);
+        grid-template-rows: repeat(5, 1fr);
+        gap: 4px;
+        height: 120px;
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--pale);
+        padding: 8px;
+      }
+
+      .mosaic-tile {
+        border-radius: 4px;
+        transition: transform 0.3s ease;
+      }
+
+      .mosaic-tile:hover {
+        transform: scale(1.15);
+      }
+
+      /* ── CERT CARD ── */
+      .cert-card {
+        background: var(--navy);
+        border-radius: 16px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .cert-card::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        right: -20px;
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: rgba(55, 138, 221, 0.15);
+      }
+
+      .cert-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        background: rgba(29, 158, 117, 0.2);
+        border: 1px solid rgba(29, 158, 117, 0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+
+      .cert-title {
+        font-size: 14px;
+        font-weight: 500;
+        color: #e6f1fb;
+        margin-bottom: 4px;
+      }
+
+      .cert-sub {
+        font-size: 11px;
+        color: var(--light);
+        opacity: 0.75;
+        line-height: 1.5;
+      }
+
+      /* ── CTA BUTTONS ── */
+      .cta-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 28px;
+      }
+
+      .btn-primary {
+        background: var(--navy);
+        color: #e6f1fb;
+        border: none;
+        border-radius: 14px;
+        padding: 16px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          opacity 0.2s,
+          transform 0.1s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        letter-spacing: 0.3px;
+      }
+
+      .btn-primary:hover {
+        opacity: 0.88;
+      }
+      .btn-primary:active {
+        transform: scale(0.98);
+      }
+
+      .btn-secondary {
+        background: #fff;
+        color: var(--navy);
+        border: 1.5px solid var(--border);
+        border-radius: 14px;
+        padding: 15px;
+        font-family: "DM Sans", sans-serif;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .btn-secondary:hover {
+        background: var(--pale);
+      }
+      .btn-secondary:active {
+        transform: scale(0.98);
+      }
+
+      /* ── FOOTER ── */
+      .footer {
+        margin-top: 32px;
+        padding: 20px;
+        text-align: center;
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        color: var(--navy);
+        margin-bottom: 4px;
+      }
+
+      .footer-sub {
+        font-size: 10px;
+        color: var(--muted);
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .footer-tiles {
+        display: flex;
+        justify-content: center;
+        gap: 4px;
+        margin-top: 12px;
+      }
+
+      .footer-tiles span {
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- HERO -->
+    <div class="hero">
+      <div class="mosaic-bg" id="mosaicBg"></div>
+      <div class="hero-inner">
+        <div class="brand-row">
+          <div class="brand-mosaic" id="brandMosaic"></div>
+          <div class="brand-name">Plasthetic</div>
+        </div>
+        <div class="scan-badge">
+          <span class="scan-dot"></span>
+          Produk terverifikasi
+        </div>
+        <div class="product-title">Meja Cafe — Seri Biru Laut</div>
+        <div class="product-id">ID PRODUK · PLT-2026-0042</div>
+        <div class="hero-tags">
+          <span class="hero-tag tag-blue">PE & PP daur ulang</span>
+          <span class="hero-tag tag-teal">Epoxy finish</span>
+          <span class="hero-tag tag-purple">One-of-a-kind</span>
+        </div>
+      </div>
+    </div>
+
+    <svg
+      class="wave"
+      viewBox="0 0 480 32"
+      xmlns="http://www.w3.org/2000/svg"
+      preserveAspectRatio="none"
+      style="width: 100%; height: 32px"
+    >
+      <path d="M0,0 C120,32 360,0 480,24 L480,0 Z" fill="#042C53" />
+    </svg>
+
+    <!-- IMPACT STRIP -->
+    <div class="impact-strip">
+      <div class="impact-item">
+        <div class="impact-num">2,4</div>
+        <div class="impact-unit">kg plastik<br />diselamatkan</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-num">847</div>
+        <div class="impact-unit">tutup botol<br />dipakai</div>
+      </div>
+      <div class="impact-item">
+        <div class="impact-num">3,1</div>
+        <div class="impact-unit">kg CO₂<br />dikurangi</div>
+      </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+      <!-- MOSAIC PREVIEW -->
+      <div class="section">
+        <div class="section-label">Pola mosaic produk ini</div>
+        <div class="mosaic-preview" id="mosaicPreview"></div>
+      </div>
+
+      <!-- ASAL PLASTIK -->
+      <div class="section">
+        <div class="section-label">Asal plastik</div>
+        <div class="origin-list">
+          <div class="origin-card">
+            <div class="origin-icon" style="background: #eef5ff">☕</div>
+            <div class="origin-info">
+              <div class="origin-name">Limbah Plastik Kopi</div>
+              <div class="origin-loc">Bandung · 312 tutup botol</div>
+              <div class="progress-wrap">
+                <div
+                  class="progress-fill"
+                  style="width: 37%; background: #378add"
+                ></div>
+              </div>
+            </div>
+            <div class="origin-pct">
+              <div class="pct-num">37%</div>
+              <div class="pct-label">kontribusi</div>
+            </div>
+          </div>
+
+          <div class="origin-card">
+            <div class="origin-icon" style="background: #e1f5ee">♻️</div>
+            <div class="origin-info">
+              <div class="origin-name">Bank Sampah Cibeunying</div>
+              <div class="origin-loc">Bandung · 280 tutup botol</div>
+              <div class="progress-wrap">
+                <div
+                  class="progress-fill"
+                  style="width: 33%; background: #1d9e75"
+                ></div>
+              </div>
+            </div>
+            <div class="origin-pct">
+              <div class="pct-num">33%</div>
+              <div class="pct-label">kontribusi</div>
+            </div>
+          </div>
+
+          <div class="origin-card">
+            <div class="origin-icon" style="background: #eeedfe">🎓</div>
+            <div class="origin-info">
+              <div class="origin-name">Komunitas Zero Waste Unpad</div>
+              <div class="origin-loc">Jatinangor · 255 tutup botol</div>
+              <div class="progress-wrap">
+                <div
+                  class="progress-fill"
+                  style="width: 30%; background: #534ab7"
+                ></div>
+              </div>
+            </div>
+            <div class="origin-pct">
+              <div class="pct-num">30%</div>
+              <div class="pct-label">kontribusi</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROSES PRODUKSI -->
+      <div class="section">
+        <div class="section-label">Proses produksi</div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+            <div class="tl-key">Tanggal produksi</div>
+            <div class="tl-val">12 Mei 2026</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+            <div class="tl-key">Teknik</div>
+            <div class="tl-val">Mosaic thermal pressing</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+            <div class="tl-key">Suhu & durasi press</div>
+            <div class="tl-val">180°C selama 12 menit</div>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+            <div class="tl-key">Finishing</div>
+            <div class="tl-val">Epoxy coating 2 lapis</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERTIFIKAT -->
+      <div class="section">
+        <div class="section-label">Sertifikasi</div>
+        <div class="cert-card">
+          <div class="cert-icon">✓</div>
+          <div>
+            <div class="cert-title">Verified Circular Product</div>
+            <div class="cert-sub">
+              Produk ini dibuat 100% dari limbah plastik PE & PP daur ulang yang
+              terverifikasi mitra resmi Plasthetic
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <div class="cta-stack">
+        <button class="btn-primary">🪑 &nbsp;Pesan produk serupa</button>
+        <button class="btn-secondary">
+          ♻️ &nbsp;Daftarkan cafe saya sebagai mitra
+        </button>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="footer-logo">Plasthetic</div>
+      <div class="footer-sub">Circular · Aesthetic · Sustainable</div>
+      <div class="footer-tiles" id="footerTiles"></div>
+    </div>
+
+    <script>
+      const blues = [
+        "#042C53",
+        "#185FA5",
+        "#378ADD",
+        "#85B7EB",
+        "#B5D4F4",
+        "#E6F1FB",
+      ];
+      const accents = ["#1D9E75", "#534AB7", "#D85A30", "#BA7517"];
+
+      function rnd(arr) {
+        return arr[Math.floor(Math.random() * arr.length)];
+      }
+
+      // Mosaic background
+      const bg = document.getElementById("mosaicBg");
+      for (let i = 0; i < 160; i++) {
+        const s = document.createElement("span");
+        s.style.background = rnd(blues);
+        s.style.animationDelay = Math.random() * 4 + "s";
+        s.style.animationDuration = 2 + Math.random() * 3 + "s";
+        bg.appendChild(s);
+      }
+
+      // Brand mosaic
+      const bm = document.getElementById("brandMosaic");
+      const bmColors = [
+        "#042C53",
+        "#185FA5",
+        "#378ADD",
+        "#85B7EB",
+        "#E6F1FB",
+        "#378ADD",
+        "#185FA5",
+        "#042C53",
+        "#85B7EB",
+      ];
+      bmColors.forEach((c) => {
+        const s = document.createElement("span");
+        s.style.background = c;
+        s.style.borderRadius = "2px";
+        bm.appendChild(s);
+      });
+
+      // Mosaic preview
+      const mp = document.getElementById("mosaicPreview");
+      const tileColors = [...blues, ...accents];
+      for (let i = 0; i < 40; i++) {
+        const t = document.createElement("div");
+        t.className = "mosaic-tile";
+        t.style.background = rnd(tileColors);
+        t.style.opacity = 0.7 + Math.random() * 0.3;
+        mp.appendChild(t);
+      }
+
+      // Footer tiles
+      const ft = document.getElementById("footerTiles");
+      ["#042C53", "#185FA5", "#378ADD", "#85B7EB"].forEach((c) => {
+        const s = document.createElement("span");
+        s.style.background = c;
+        ft.appendChild(s);
+      });
+    </script>
+  </body>
+</html>
